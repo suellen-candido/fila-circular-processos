@@ -81,7 +81,9 @@ class CircularLinked:
                     current.next = current.next.next
                 self._length -= 1
             self.display()
-        print("Sistema finalizado!")
+
+        print("-="*30)
+        print("- Fim, obrigada por testar -!")
 
 fila = CircularLinked()
 fila.adicionar_processo("P1", 15)
