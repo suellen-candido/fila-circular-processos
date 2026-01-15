@@ -11,6 +11,7 @@ class Node:
         self.data = data
         self.next = None
 
+
 class CircularLinked:
     def __init__(self):
         self._head = None
@@ -56,26 +57,31 @@ class CircularLinked:
             while current.next != self._head:
                 current = current.next
             current.next = self._head.next
+            self._head = self._head.next
         self._length -= 1
 
     def simular_processos(self, unidades=5):
         while self._length > 0:
-            processo_atual = self._head.data
+            proc = self._head.data
 
-            print(f"Executando {processo_atual.nome} por {unidades}s...")
-            executado = min(unidades, processo_atual.tempo_restante)
-            processo_atual.tempo_restante -= executado
-
-            print(f"Tempo restante: {processo_atual.tempo_restante}s")
+            print(f"Executando {proc.nome} por {unidades}s")
+            proc.tempo_restante -= unidades
+            print(f"Resto: {proc.tempo_restante}s")
 
             self._head = self._head.next
 
-            if processo_atual.tempo_restante <= 0:
-                print(f"- {processo_atual.nome} EXCLUÍDO devido o tempo zerado!")
-                self._remover_head()
-
+            if proc.tempo_restante <= 0:
+                print(f"- {proc.nome} foi excluído.")
+                current = self._head
+                while current.next.data != proc:
+                    current = current.next
+                if current.next == current.next.next:  # único nó
+                    self._head = None
+                else:
+                    current.next = current.next.next
+                self._length -= 1
             self.display()
-        print("\nSistema finalizado!")
+        print("Sistema finalizado!")
 
 fila = CircularLinked()
 fila.adicionar_processo("P1", 15)
